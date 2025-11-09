@@ -1,0 +1,2 @@
+User CRUD API
+A simple RESTful API for user management with in-memory database, built with Node.js and TypeScript.
