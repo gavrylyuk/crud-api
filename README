@@ -1,2 +1,242 @@
 User CRUD API
 A simple RESTful API for user management with in-memory database, built with Node.js and TypeScript.
+Features
+
+Full CRUD operations for users
+In-memory database
+UUID-based user identification
+Input validation
+Error handling with appropriate HTTP status codes
+Development and production modes
+Horizontal scaling with Node.js Cluster API
+Round-robin load balancing
+TypeScript support
+ESLint configuration
+Test suite
+
+Requirements
+
+Node.js v24.10.0 or higher
+npm
+
+Installation
+
+Clone the repository
+Install dependencies:
+
+npm install
+
+Create a .env file based on .env.example:
+
+cp .env.example .env
+
+Configure the port in .env (default: 4000)
+
+Project Structure
+├── src/
+│   ├── server.ts          # Main server file
+│   ├── cluster.ts         # Cluster implementation with load balancer
+│   └── tests/
+│       ├── setup.ts       # Server test setup wrapper
+│       └── api.test.ts    # API tests
+├── dist/                  # Compiled JavaScript (generated)
+├── .env.example           # Environment variables template
+├── .gitignore            # Git ignore file
+├── package.json          # Dependencies and scripts
+├── tsconfig.json         # TypeScript configuration
+├── jest.config.mjs       # Jest configuration
+├── .eslintrc.json        # ESLint configuration
+└── README.md             # This file
+
+Usage
+
+Development Mode
+Run the server with hot reload:
+
+npm run start:dev
+
+Production Mode
+Build and run the optimized server:
+
+npm run start:prod
+
+Multi-Instance Mode (Horizontal Scaling)
+Start multiple workers with load balancing:
+
+npm run start:multi
+
+This will:
+
+Start N-1 workers (where N = number of CPU cores)
+Start a load balancer on port PORT (default: 4000)
+Start workers on ports PORT+1, PORT+2, etc.
+Distribute requests using round-robin algorithm
+Maintain consistent state across all workers
+
+Example with 4 cores and PORT=4000:
+
+Load balancer: localhost:4000/api
+Worker 1: localhost:4001/api
+Worker 2: localhost:4002/api
+Worker 3: localhost:4003/api
+
+Run Tests
+
+npm test
+
+Lint Code
+
+npm run lint
+
+API Endpoints
+Base URL
+http://localhost:4000/api
+Endpoints
+Get All Users
+httpGET /api/users
+Response: 200 OK
+json[
+  {
+    "id": "123e4567-e89b-12d3-a456-426614174000",
+    "username": "John Doe",
+    "age": 30,
+    "hobbies": ["reading", "gaming"]
+  }
+]
+Get User by ID
+httpGET /api/users/{userId}
+Responses:
+
+200 OK - User found
+400 Bad Request - Invalid UUID
+404 Not Found - User not found
+
+Create User
+httpPOST /api/users
+Content-Type: application/json
+
+{
+  "username": "John Doe",
+  "age": 30,
+  "hobbies": ["reading", "gaming"]
+}
+Responses:
+
+201 Created - User created successfully
+400 Bad Request - Missing required fields or invalid data
+
+Response Body:
+json{
+  "id": "123e4567-e89b-12d3-a456-426614174000",
+  "username": "John Doe",
+  "age": 30,
+  "hobbies": ["reading", "gaming"]
+}
+Update User
+httpPUT /api/users/{userId}
+Content-Type: application/json
+
+{
+  "username": "Jane Doe",
+  "age": 31,
+  "hobbies": ["reading", "gaming", "cooking"]
+}
+Responses:
+
+200 OK - User updated successfully
+400 Bad Request - Invalid UUID or invalid data
+404 Not Found - User not found
+
+Delete User
+httpDELETE /api/users/{userId}
+Responses:
+
+204 No Content - User deleted successfully
+400 Bad Request - Invalid UUID
+404 Not Found - User not found
+
+Error Responses
+All error responses follow this format:
+json{
+  "message": "Error description"
+}
+Common Status Codes:
+
+400 - Bad Request (invalid input)
+404 - Not Found (resource doesn't exist)
+500 - Internal Server Error
+
+User Model
+typescriptinterface User {
+  id: string;        // UUID v4, generated automatically
+  username: string;  // Required
+  age: number;       // Required
+  hobbies: string[]; // Required (can be empty array)
+}
+Testing Scenarios
+The test suite includes the following scenarios:
+
+Complete CRUD Workflow
+
+Get all users (empty array)
+Create a new user
+Get user by ID
+Update the user
+Delete the user
+Verify deletion (404)
+
+
+Invalid UUID Handling
+
+GET with invalid UUID
+PUT with invalid UUID
+DELETE with invalid UUID
+
+
+Missing Required Fields
+
+Missing username
+Missing age
+Missing hobbies
+
+
+Non-existing Endpoints
+
+Request to undefined route
+
+
+Non-existing User Operations
+
+GET non-existing user
+UPDATE non-existing user
+DELETE non-existing user
+
+
+
+Environment Variables
+
+Variable Description     Default 
+PORT     Server port     4000
+
+Development
+Building
+
+npm run build
+
+This compiles TypeScript to JavaScript in the dist/ directory.
+
+Code Style
+The project uses ESLint for code quality. Configuration is in .eslintrc.json.
+
+Type Checking
+TypeScript configuration is in tsconfig.json with strict mode enabled.
+
+License
+ISC
+
+Notes
+
+The database is in-memory only. All data is lost when the server restarts.
+In multi-instance mode, state is synchronized across workers using IPC messages.
+The .env file is not committed to the repository for security reasons.
+UUID v4 is used for generating unique user IDs.
