@@ -7,7 +7,7 @@ export interface User {
   hobbies: string[];
 }
 
-export const mockUsers: User[] = [
+const mockData: User[] = [
   {
     id: uuidv4(),
     username: 'Alice Johnson',
@@ -40,4 +40,6 @@ export const mockUsers: User[] = [
   }
 ];
 
-export const emptyUsers: User[] = [];
+export const getInitialUsers = (): User[] => {
+  return process.env.NODE_ENV === 'production' ? [] : [...mockData];
+};

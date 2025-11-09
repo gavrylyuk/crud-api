@@ -4,9 +4,9 @@
   "description": "Simple CRUD API with in-memory database",
   "main": "dist/server.js",
   "scripts": {
-    "start:dev": "ts-node-dev --respawn --transpile-only src/server.ts",
-    "start:prod": "npm run build && node dist/server.js",
-    "start:multi": "npm run build && node dist/cluster.js",
+    "start:dev": "cross-env NODE_ENV=development ts-node-dev --respawn --transpile-only src/server.ts",
+    "start:prod": "cross-env NODE_ENV=production npm run build && cross-env NODE_ENV=production node dist/server.js",
+    "start:multi": "cross-env NODE_ENV=production npm run build && cross-env NODE_ENV=production node dist/cluster.js",
     "build": "tsc",
     "test": "jest",
     "lint": "eslint . --ext .ts"

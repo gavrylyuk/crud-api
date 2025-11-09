@@ -3,15 +3,13 @@ import { cpus } from 'os';
 import http from 'http';
 import { v4 as uuidv4, validate as uuidValidate } from 'uuid';
 import 'dotenv/config';
-import { User, mockUsers, emptyUsers } from './data/mockUsers';
+import { User, getInitialUsers } from './data/mockUsers';
 
 const PORT = Number(process.env.PORT) || 4000;
 const numWorkers = cpus().length - 1;
 
-// Shared state across workers using messages
-// Use mockUsers for testing with data, or emptyUsers to start fresh
-let users: User[] = [...mockUsers];
-// let users: User[] = [...emptyUsers];
+// In-memory database
+let users: User[] = getInitialUsers();
 
 interface StateUpdateMessage {
   type: 'STATE_UPDATE';

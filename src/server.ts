@@ -1,12 +1,10 @@
 import http from 'http';
 import { v4 as uuidv4, validate as uuidValidate } from 'uuid';
 import 'dotenv/config';
-import { User, mockUsers, emptyUsers } from './data/mockUsers';
+import { User, getInitialUsers } from './data/mockUsers';
 
 // In-memory database
-// Use mockUsers for testing with data, or emptyUsers to start fresh
-const users: User[] = [...mockUsers];
-// const users: User[] = [...emptyUsers];
+const users: User[] = getInitialUsers();
 
 
 const PORT = process.env.PORT || 4000;
