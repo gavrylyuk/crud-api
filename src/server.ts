@@ -190,8 +190,11 @@ const requestHandler = async (req: http.IncomingMessage, res: http.ServerRespons
 
 const server = http.createServer(requestHandler);
 
-server.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
-});
+// Only start the server if this file is being run directly
+if (require.main === module) {
+  server.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+  });
+}
 
 export { users, server };
